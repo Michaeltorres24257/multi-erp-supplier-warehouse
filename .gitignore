@@ -8,7 +8,7 @@ __pycache__/
 .pytest_cache/
 
 # CI JUnit output (phase 8.3). Regenerated on every test run.
-reports/
+/reports/
 
 # Editors / OS (local settings, may hold tokens)
 .DS_Store
