@@ -35,6 +35,7 @@ structures, and quality results live in a hand-maintained spreadsheet. Nobody ca
   compare the warehouse against that truth: on-time status matches on every line, and the report's "Declining"
   flag picks out exactly the planted suppliers.
 - **CI on every pull request.** GitHub Actions runs a secrets scan and the full suite (270+ tests, real Spark).
+  `main` is protected: changes go in only through pull requests, and only when both checks pass.
 - **Report checked against SQL.** Every KPI and the supplier trend match `sql/checks/powerbi_known_answers.sql`.
 - **Real failures, written up.** Two production-style incidents with timelines and root causes in
   [`docs/incidents/`](docs/incidents/).
@@ -114,7 +115,7 @@ docs/        Architecture, decisions, phase specs and walkthroughs, runbook, inc
 ```
 
 ## What I'd do next
-- Branch protection: require CI before merging.
+- Delta-enabled local tests (`delta-spark`), so schema changes are caught before they reach Databricks.
 - A dev workspace and factory, so branches are tested without touching shared defaults.
 - Service principal (OAuth) instead of personal access tokens.
 - Row-level security by plant; refresh the semantic model at the end of the ADF pipeline.
