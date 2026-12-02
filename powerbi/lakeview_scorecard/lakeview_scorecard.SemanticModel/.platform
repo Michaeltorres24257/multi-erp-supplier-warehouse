@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "lakeview_scorecard"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "e4d0b83b-c330-4296-81f3-485219e85be6"
+  }
+}

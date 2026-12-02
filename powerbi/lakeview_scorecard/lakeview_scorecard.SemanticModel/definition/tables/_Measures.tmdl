@@ -1,0 +1,204 @@
+table _Measures
+	lineageTag: 8869e37d-53b0-4992-964d-ba32436d9cf3
+
+	measure 'As Of Date' = MAX ( dq_load_summary[extract_date] )
+		formatString: Short Date
+		displayFolder: Context
+		lineageTag: 64d5e795-d618-415f-a2c4-8287eb35ae92
+
+	measure 'PO Lines' = COUNTROWS ( fact_po_line )
+		formatString: #,0
+		displayFolder: Delivery
+		lineageTag: eac78132-5f2b-45cf-8425-261da5a944dd
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'On-Time Lines' = CALCULATE ( COUNTROWS ( fact_po_line ), fact_po_line[is_on_time] = TRUE () )
+		formatString: #,0
+		displayFolder: Delivery
+		lineageTag: bfeab22e-7707-4c28-b7cd-b4fce0b93668
+
+	measure 'Completed Lines' = CALCULATE ( COUNTROWS ( fact_po_line ), NOT ISBLANK ( fact_po_line[is_on_time] ) )
+		formatString: #,0
+		displayFolder: Delivery
+		lineageTag: 885e0f21-9519-4c42-bb5c-20cd1c26e6ac
+
+	/// Completed lines only. Matches the generator truth (known-answer test); the report headline uses OTD % incl. Past Due
+	measure 'OTD %' = DIVIDE ( [On-Time Lines], [Completed Lines] )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Delivery
+		lineageTag: d243826a-661f-41a4-aaeb-5667b923d777
+
+	measure 'Past Due Lines' = CALCULATE ( COUNTROWS ( fact_po_line ), fact_po_line[is_past_due] = TRUE () )
+		formatString: 0
+		displayFolder: Delivery
+		lineageTag: 9cb85cdb-9b5e-48fa-b902-047a4a7ac1ba
+
+	measure 'Ordered Spend USD' = CALCULATE ( SUM ( fact_po_line[extended_amount_usd] ), fact_po_line[line_status] <> "CANCELLED" )
+		formatString: \$#,0.0;(\$#,0.0);\$#,0.0
+		displayFolder: Spend
+		lineageTag: 4042544f-e97d-4f2c-97ba-6e535376827b
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Rejected Rows' = CALCULATE ( SUM ( dq_rule_summary[failed_rows] ), dq_rule_summary[severity] = "REJECT" )
+		formatString: 0
+		displayFolder: Data quality
+		lineageTag: 2b116bdd-865d-4600-b67c-63f3c068dae6
+
+	measure 'Reject Rate' = DIVIDE ( SUM ( fact_inspection[qty_rejected] ), SUM ( fact_inspection[qty_inspected] ) )
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: Quality
+		lineageTag: 58a35cd0-79d4-4f47-b122-ad77afb67106
+
+	measure 'Warned Rows' = CALCULATE ( SUM ( dq_rule_summary[failed_rows] ), dq_rule_summary[severity] = "WARN" )
+		formatString: 0
+		displayFolder: Data quality
+		lineageTag: cecfc18e-440e-46e9-8486-5dcb68d6becc
+
+	measure 'Load Checks Failed' = CALCULATE ( COUNTROWS ( dq_load_summary ), dq_load_summary[status] = "FAILED" ) + 0
+		formatString: 0
+		displayFolder: Data quality
+		lineageTag: d87eca25-93c6-4c54-9ca5-9dc0bfea1d3c
+
+	measure 'Distinct PO Line Keys' = DISTINCTCOUNT ( fact_po_line[po_line_key] )
+		formatString: 0
+		displayFolder: Model checks
+		lineageTag: 56ebdf3e-337b-4f45-90fc-e33185534e4f
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'OTD % Recent' =
+			
+			VAR Cutoff = [As Of Date] - 180
+			RETURN CALCULATE ( [OTD % incl. Past Due], dim_date[date] >= Cutoff )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Delivery
+		lineageTag: 59fce938-e78f-445d-aa76-0cfb4644370d
+
+	measure 'OTD % Prior' =
+			
+			VAR Cutoff = [As Of Date] - 180
+			RETURN CALCULATE ( [OTD % incl. Past Due], dim_date[date] < Cutoff )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Delivery
+		lineageTag: 581e8d70-02cf-41a1-9ad0-727b3ea46252
+
+	measure 'OTD Change (pts)' =
+			
+			VAR MinLines = 10
+			RETURN
+			    IF (
+			        [Known Lines Recent] >= MinLines && [Known Lines Prior] >= MinLines,
+			        ( [OTD % Recent] - [OTD % Prior] ) * 100
+			    )
+		formatString: 0.0
+		displayFolder: Delivery
+		lineageTag: a25f884c-7d57-4cfc-90d7-24d3ec648ed7
+
+	measure 'Completed Lines Recent' =
+			
+			VAR Cutoff = [As Of Date] - 180
+			RETURN CALCULATE ( [Completed Lines], dim_date[date] >= Cutoff )
+		formatString: #,0
+		displayFolder: Delivery
+		lineageTag: 5af4b2e3-97bb-40e8-9e98-ca95da96458e
+
+	measure 'Completed Lines Prior' =
+			
+			VAR Cutoff = [As Of Date] - 180
+			RETURN CALCULATE ( [Completed Lines], dim_date[date] < Cutoff )
+		formatString: #,0
+		displayFolder: Delivery
+		lineageTag: b5869ee3-3811-475c-8dfb-e685859462b0
+
+	measure 'OTD Decline z' =
+			
+			VAR n1 = [Known Lines Prior]
+			VAR n2 = [Known Lines Recent]
+			VAR p1 = [OTD % Prior]
+			VAR p2 = [OTD % Recent]
+			VAR StdError = SQRT ( p1 * ( 1 - p1 ) / n1 + p2 * ( 1 - p2 ) / n2 )
+			RETURN IF ( n1 >= 10 && n2 >= 10 && StdError > 0, ( p2 - p1 ) / StdError )
+		formatString: 0.0
+		displayFolder: Delivery
+		lineageTag: da77216a-9048-44be-b818-3b471cdaa7c9
+
+	measure 'Delivery Trend' =
+			
+			VAR z = [OTD Decline z]
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        ISBLANK ( z ), "Too few lines",
+			        z <= -3, "Declining",
+			        z >= 3, "Improving",
+			        "Stable"
+			    )
+		displayFolder: Delivery
+		lineageTag: 835da3f3-2384-49cd-9390-3815dfdf52ec
+
+	measure 'Declining Suppliers' =
+			
+			COUNTROWS ( FILTER ( VALUES ( dim_supplier[supplier_key] ), [Delivery Trend] = "Declining" ) ) + 0
+		formatString: 0
+		displayFolder: Delivery
+		lineageTag: f7b8f05c-c820-484f-938c-e374bf837927
+
+	measure 'Trend Color' = SWITCH ( [Delivery Trend], "Declining", "#C0392B", "Improving", "#1E8449", BLANK () )
+		displayFolder: Formatting
+		lineageTag: 6046fe86-4c4e-4a15-a521-c60dc5e15162
+
+	measure 'Last Load Time' = MAX ( dq_load_summary[checked_at] )
+		formatString: yyyy-mm-dd hh:nn
+		displayFolder: Context
+		lineageTag: d352f1fe-584f-4381-80dc-dcc3d60a9225
+
+	measure 'Status Color' = IF ( SELECTEDVALUE ( dq_load_summary[status] ) = "FAILED", "#C0392B", "#1E8449" )
+		displayFolder: Formatting
+		lineageTag: b88b880b-fcf0-4e41-8745-0c86e97758ed
+
+	/// Lines whose on-time outcome is already known: completed lines plus open lines already past due
+	measure 'Known Lines' =
+			
+			[Completed Lines] + [Past Due Lines]
+		formatString: #,0
+		displayFolder: Delivery
+		lineageTag: 27bc44f4-5160-42f7-95b6-f3a8943a6f77
+
+	/// Headline OTD. Past-due open lines count as late: they can no longer arrive on time
+	measure 'OTD % incl. Past Due' =
+			
+			DIVIDE ( [On-Time Lines], [Known Lines] )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Delivery
+		lineageTag: 39f71c54-35dc-46d5-bb10-22c8ac5ba59c
+
+	measure 'Known Lines Recent' =
+			
+			VAR Cutoff = [As Of Date] - 180
+			RETURN CALCULATE ( [Known Lines], dim_date[date] >= Cutoff )
+		formatString: #,0
+		displayFolder: Delivery
+		lineageTag: 6aa29f05-9ce7-4fdf-8230-8faf6d12fe2b
+
+	measure 'Known Lines Prior' =
+			
+			VAR Cutoff = [As Of Date] - 180
+			RETURN CALCULATE ( [Known Lines], dim_date[date] < Cutoff )
+		formatString: #,0
+		displayFolder: Delivery
+		lineageTag: d7a2b7eb-508f-49c4-8d20-4c7ba96d635e
+
+	partition _Measures = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Column1 = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Column1", type text}}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Changed Type",{"Column1"})
+				in
+				    #"Removed Columns"
+
+	annotation PBI_ResultType = Table
+

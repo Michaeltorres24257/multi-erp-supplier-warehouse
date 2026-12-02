@@ -1,0 +1,88 @@
+table dq_load_summary
+	lineageTag: 4ed697e4-c22e-4125-969f-b8e82eccb3e8
+
+	column table_name
+		dataType: string
+		lineageTag: 2591f7bd-971a-4aad-985f-148067105310
+		summarizeBy: none
+		sourceColumn: table_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column extract_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: c761cbfb-c99e-4b75-a6c3-649760c3f8cc
+		summarizeBy: none
+		sourceColumn: extract_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column file_rows
+		dataType: int64
+		formatString: 0
+		lineageTag: 2231d1ba-82dd-480d-9876-e5a1f4b6ef5b
+		summarizeBy: sum
+		sourceColumn: file_rows
+
+		annotation SummarizationSetBy = Automatic
+
+	column expected_rows
+		dataType: int64
+		formatString: 0
+		lineageTag: e2040053-d4b9-4db8-89d2-74d63c98e501
+		summarizeBy: sum
+		sourceColumn: expected_rows
+
+		annotation SummarizationSetBy = Automatic
+
+	column loaded_rows
+		dataType: int64
+		formatString: 0
+		lineageTag: fb0352ca-32a5-4f84-ab83-7f1f2e2320d4
+		summarizeBy: sum
+		sourceColumn: loaded_rows
+
+		annotation SummarizationSetBy = Automatic
+
+	column status
+		dataType: string
+		lineageTag: 8186d9f1-38ac-400f-8008-415b01fcdfd9
+		summarizeBy: none
+		sourceColumn: status
+
+		annotation SummarizationSetBy = Automatic
+
+	column checked_at
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 682ef000-db57-4062-9095-e7229d16c497
+		summarizeBy: none
+		sourceColumn: checked_at
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Source table' = SUBSTITUTE ( dq_load_summary[table_name], "lakeview.bronze.", "" )
+		dataType: string
+		lineageTag: b2597be3-fd26-48c0-8d6f-3544824b4f1b
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dq_load_summary = m
+		mode: import
+		source =
+				let
+				    Source = Databricks.Catalogs(DatabricksHost, DatabricksHttpPath, [Catalog=null, Database=null, QueryTags=null, EnableAutomaticProxyDiscovery=null, Implementation="2.0", Protocol=null]),
+				    lakeview_Database = Source{[Name="lakeview",Kind="Database"]}[Data],
+				    gold_Schema = lakeview_Database{[Name="gold",Kind="Schema"]}[Data],
+				    dq_load_summary_Table = gold_Schema{[Name="dq_load_summary",Kind="Table"]}[Data]
+				in
+				    dq_load_summary_Table
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

@@ -1,0 +1,140 @@
+table fact_inspection
+	lineageTag: d7c6f3f3-fa20-4a26-96aa-a929c7b2ffc7
+
+	column inspection_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: f5c51172-0aa2-416e-8e38-4943964687ee
+		summarizeBy: none
+		sourceColumn: inspection_key
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = User
+
+	column inspection_id
+		dataType: string
+		lineageTag: c323e956-6a13-4b1e-855b-1ddc76c53c3c
+		summarizeBy: none
+		sourceColumn: inspection_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column supplier_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: ab3c7a86-5206-41fc-bb79-b85d72d0e2ae
+		summarizeBy: none
+		sourceColumn: supplier_key
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column part_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: dab4ff3d-d274-4375-842e-0f1f9e0c1a0c
+		summarizeBy: none
+		sourceColumn: part_key
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column plant_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: b6a4754e-c789-49b8-8101-8b9fb5b8571b
+		summarizeBy: none
+		sourceColumn: plant_key
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column po_line_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: a68ea41b-199a-48fe-961d-a1f75aaf8f9b
+		summarizeBy: none
+		sourceColumn: po_line_key
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = User
+
+	column inspection_date_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 2003a999-550f-41cf-b99f-6f093a546d7f
+		summarizeBy: none
+		sourceColumn: inspection_date_key
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column qty_inspected
+		dataType: int64
+		formatString: 0
+		lineageTag: 1fc9a02e-54ad-47e3-b922-c88fb9b2a787
+		summarizeBy: sum
+		sourceColumn: qty_inspected
+
+		annotation SummarizationSetBy = Automatic
+
+	column qty_rejected
+		dataType: int64
+		formatString: 0
+		lineageTag: 2bfa25f6-39c8-4e41-ba52-4dda9079beac
+		summarizeBy: sum
+		sourceColumn: qty_rejected
+
+		annotation SummarizationSetBy = Automatic
+
+	column result
+		dataType: string
+		lineageTag: f15f4d6a-af1c-4ccb-9be2-a5b5de1485ab
+		summarizeBy: none
+		sourceColumn: result
+
+		annotation SummarizationSetBy = Automatic
+
+	column defect_code
+		dataType: string
+		lineageTag: 12dfcbfc-f83d-4718-8ab8-928ec28d0223
+		summarizeBy: none
+		sourceColumn: defect_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column link_method
+		dataType: string
+		lineageTag: f9fda843-6e52-4f2f-b3f1-de48fa262c38
+		summarizeBy: none
+		sourceColumn: link_method
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_inspection = m
+		mode: import
+		source =
+				let
+				    Source = Databricks.Catalogs(DatabricksHost, DatabricksHttpPath, [Catalog=null, Database=null, QueryTags=null, EnableAutomaticProxyDiscovery=null, Implementation="2.0", Protocol=null]),
+				    lakeview_Database = Source{[Name="lakeview",Kind="Database"]}[Data],
+				    gold_Schema = lakeview_Database{[Name="gold",Kind="Schema"]}[Data],
+				    fact_inspection_Table = gold_Schema{[Name="fact_inspection",Kind="Table"]}[Data]
+				in
+				    fact_inspection_Table
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

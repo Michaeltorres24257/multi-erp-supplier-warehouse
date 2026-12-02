@@ -1,0 +1,4 @@
+# Power BI project files store the Databricks workspace host and warehouse
+# path. The dbhost clean filter replaces them on commit (ADR-031, phase 7.3).
+powerbi/**/*.tmdl filter=dbhost
+powerbi/**/*.json filter=dbhost

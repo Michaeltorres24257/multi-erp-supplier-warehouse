@@ -1,0 +1,114 @@
+table fact_receipt
+	lineageTag: 00290a46-f0bf-402d-9d39-155bc94b6573
+
+	column receipt_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 50660810-bc1b-4645-8b95-98bc53af2615
+		summarizeBy: none
+		sourceColumn: receipt_key
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = User
+
+	column po_line_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: bfac4f94-ae89-498e-b4e6-a276d8d010ad
+		summarizeBy: none
+		sourceColumn: po_line_key
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = User
+
+	column supplier_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 1ffa08ed-027c-4904-a669-41b5f58cd090
+		summarizeBy: none
+		sourceColumn: supplier_key
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column part_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 0ef6d036-d9db-4b5b-be7b-4ea96d6c2e5c
+		summarizeBy: none
+		sourceColumn: part_key
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column plant_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: db1f0dd6-034d-4242-a28b-26cc31ec94b0
+		summarizeBy: none
+		sourceColumn: plant_key
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column receipt_date_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 5c40f2a5-8aca-401a-9390-9cc537c822bb
+		summarizeBy: none
+		sourceColumn: receipt_date_key
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column received_qty
+		dataType: double
+		lineageTag: a6440fc0-7ddc-44de-b032-2e3d2a291b19
+		summarizeBy: sum
+		sourceColumn: received_qty
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column source_system
+		dataType: string
+		lineageTag: 02ab7698-322c-4025-8741-834c2850d4c6
+		summarizeBy: none
+		sourceColumn: source_system
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_receipt = m
+		mode: import
+		source =
+				let
+				    Source = Databricks.Catalogs(DatabricksHost, DatabricksHttpPath, [Catalog=null, Database=null, QueryTags=null, EnableAutomaticProxyDiscovery=null, Implementation="2.0", Protocol=null]),
+				    lakeview_Database = Source{[Name="lakeview",Kind="Database"]}[Data],
+				    gold_Schema = lakeview_Database{[Name="gold",Kind="Schema"]}[Data],
+				    fact_receipt_Table = gold_Schema{[Name="fact_receipt",Kind="Table"]}[Data]
+				in
+				    fact_receipt_Table
+
+	changedProperty = IsHidden
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

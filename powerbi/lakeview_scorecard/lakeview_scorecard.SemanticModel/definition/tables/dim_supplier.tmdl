@@ -1,0 +1,104 @@
+table dim_supplier
+	lineageTag: 072a0081-16fe-40e0-8997-6e21f36e42ac
+
+	column supplier_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 50526a94-4013-4558-a094-2acdb538ba00
+		summarizeBy: none
+		sourceColumn: supplier_key
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column supplier_id
+		dataType: string
+		lineageTag: 7bdcd465-9982-492b-8ab2-02eceb1a6b75
+		summarizeBy: none
+		sourceColumn: supplier_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column supplier_name
+		dataType: string
+		lineageTag: 0be009c6-dbe7-4e0c-8791-767817dba4aa
+		summarizeBy: none
+		sourceColumn: supplier_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column supplier_display_name
+		dataType: string
+		lineageTag: 28f26c82-1029-42c5-8f55-aaed25e67757
+		summarizeBy: none
+		sourceColumn: supplier_display_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column country
+		dataType: string
+		lineageTag: b9bcde89-61c3-429a-820f-11a551d382cd
+		summarizeBy: none
+		sourceColumn: country
+
+		annotation SummarizationSetBy = Automatic
+
+	column city
+		dataType: string
+		lineageTag: eb6e9105-65d1-43c2-b65a-da4663968dbe
+		summarizeBy: none
+		sourceColumn: city
+
+		annotation SummarizationSetBy = Automatic
+
+	column sap_lifnr
+		dataType: string
+		lineageTag: 5e643b13-5520-4a30-93a6-ce64ab66811e
+		summarizeBy: none
+		sourceColumn: sap_lifnr
+
+		annotation SummarizationSetBy = Automatic
+
+	column oracle_vendor_id
+		dataType: int64
+		formatString: 0
+		lineageTag: f2b1c066-a220-4ce0-8d99-87eb0b95e111
+		summarizeBy: none
+		sourceColumn: oracle_vendor_id
+
+		annotation SummarizationSetBy = User
+
+	column match_method
+		dataType: string
+		lineageTag: e3445a44-43ab-4385-9290-5195144dc1ac
+		summarizeBy: none
+		sourceColumn: match_method
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_unknown
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: f4628a83-5f71-483c-85f9-eb6331cd24e0
+		summarizeBy: none
+		sourceColumn: is_unknown
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_supplier = m
+		mode: import
+		source =
+				let
+				    Source = Databricks.Catalogs(DatabricksHost, DatabricksHttpPath, [Catalog=null, Database=null, QueryTags=null, EnableAutomaticProxyDiscovery=null, Implementation="2.0", Protocol=null]),
+				    lakeview_Database = Source{[Name="lakeview",Kind="Database"]}[Data],
+				    gold_Schema = lakeview_Database{[Name="gold",Kind="Schema"]}[Data],
+				    dim_supplier_Table = gold_Schema{[Name="dim_supplier",Kind="Table"]}[Data]
+				in
+				    dim_supplier_Table
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

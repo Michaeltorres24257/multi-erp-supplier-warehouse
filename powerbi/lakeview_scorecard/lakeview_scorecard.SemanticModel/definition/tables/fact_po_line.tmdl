@@ -1,0 +1,253 @@
+table fact_po_line
+	lineageTag: a14d872e-de05-4950-af92-b401004e595d
+
+	column po_line_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: ed6dce56-c6d7-4934-baf4-f19f2e323e3f
+		summarizeBy: none
+		sourceColumn: po_line_key
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = User
+
+	column source_system
+		dataType: string
+		lineageTag: 6b6cf38f-659b-4e5f-b3ae-d7dcc85c15aa
+		summarizeBy: none
+		sourceColumn: source_system
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column po_number
+		dataType: string
+		lineageTag: 46bab863-f79c-49f7-977c-f035817e46f9
+		summarizeBy: none
+		sourceColumn: po_number
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column line_ref
+		dataType: string
+		lineageTag: 6f27b453-4b92-467e-b677-9bb039764184
+		summarizeBy: none
+		sourceColumn: line_ref
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column supplier_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: ef9a1f21-d694-453b-bea1-4d0052343737
+		summarizeBy: none
+		sourceColumn: supplier_key
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column part_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 3144f76b-5324-4c0b-9f7c-343de690566c
+		summarizeBy: none
+		sourceColumn: part_key
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column plant_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 8be45760-9d03-499f-9258-55bfe17fce0f
+		summarizeBy: none
+		sourceColumn: plant_key
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column po_date_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 14950026-a325-449e-8884-9541981ab998
+		summarizeBy: none
+		sourceColumn: po_date_key
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = User
+
+	column promised_date_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: ed76cb60-af1b-46af-b29c-b2e29ea76429
+		summarizeBy: none
+		sourceColumn: promised_date_key
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column final_receipt_date_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 4917e8b7-d3bb-46ac-a1d5-6078809dc77c
+		summarizeBy: none
+		sourceColumn: final_receipt_date_key
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = User
+
+	column ordered_qty
+		dataType: double
+		formatString: #,0
+		lineageTag: 0dabe9d4-34f1-4f91-b743-2aa1d5ebabe0
+		summarizeBy: sum
+		sourceColumn: ordered_qty
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column received_qty
+		dataType: double
+		formatString: #,0
+		lineageTag: 87d9c944-bb1b-49eb-b0ca-f4234e29f47f
+		summarizeBy: sum
+		sourceColumn: received_qty
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column canonical_uom
+		dataType: string
+		lineageTag: dcd7d3f2-f8ee-4e6d-8473-8724be8d5049
+		summarizeBy: none
+		sourceColumn: canonical_uom
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column currency
+		dataType: string
+		lineageTag: 5caf344a-11f4-4a11-9a3a-a4e8a9c204e9
+		summarizeBy: none
+		sourceColumn: currency
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column unit_price_usd
+		dataType: double
+		lineageTag: 074746f6-a3a0-4f78-98cc-f3434f348677
+		summarizeBy: average
+		sourceColumn: unit_price_usd
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column extended_amount_usd
+		dataType: double
+		formatString: \$#,0;(\$#,0);\$#,0
+		lineageTag: 0be73db5-c722-4139-a693-8e912b54706e
+		summarizeBy: sum
+		sourceColumn: extended_amount_usd
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column line_status
+		dataType: string
+		lineageTag: 18d22ca4-f397-4a53-b97a-ac79b910afb7
+		summarizeBy: none
+		sourceColumn: line_status
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_on_time
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 5d7307ca-dae1-4835-9684-97530c3c9860
+		summarizeBy: none
+		sourceColumn: is_on_time
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column days_late
+		dataType: int64
+		formatString: 0
+		lineageTag: 28470ae9-14eb-49c2-aa41-079d89ee2067
+		summarizeBy: average
+		sourceColumn: days_late
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = User
+
+	column is_past_due
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: e4225d33-f32e-4d78-9947-965f42c0aa7a
+		summarizeBy: none
+		sourceColumn: is_past_due
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column has_dq_warning
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: b2127f6f-e54c-4a1c-adcf-f32650d0723e
+		summarizeBy: none
+		sourceColumn: has_dq_warning
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_po_line = m
+		mode: import
+		source =
+				let
+				    Source = Databricks.Catalogs(DatabricksHost, DatabricksHttpPath, [Catalog=null, Database=null, QueryTags=null, EnableAutomaticProxyDiscovery=null, Implementation="2.0", Protocol=null]),
+				    lakeview_Database = Source{[Name="lakeview",Kind="Database"]}[Data],
+				    gold_Schema = lakeview_Database{[Name="gold",Kind="Schema"]}[Data],
+				    fact_po_line_Table = gold_Schema{[Name="fact_po_line",Kind="Table"]}[Data]
+				in
+				    fact_po_line_Table
+
+	changedProperty = IsHidden
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

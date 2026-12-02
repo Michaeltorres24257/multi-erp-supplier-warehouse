@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "94af01d4156929cf1087",
+  "position": {
+    "x": 601.09422492401211,
+    "y": 601.09422492401211,
+    "z": 13000,
+    "height": 300,
+    "width": 300,
+    "tabOrder": 15000
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Ordered Spend USD"
+                }
+              },
+              "queryRef": "_Measures.Ordered Spend USD",
+              "nativeQueryRef": "Ordered Spend USD"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

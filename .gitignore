@@ -1,0 +1,24 @@
+# Generated data (regenerate with: python -m generator)
+data/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+
+# CI JUnit output (phase 8.3). Regenerated on every test run.
+reports/
+
+# Editors / OS (local settings, may hold tokens)
+.DS_Store
+.idea/
+.vscode/
+
+# Secrets: never commit
+.env
+*.pem
+
+# Power BI Desktop local cache and connection settings (ADR-031)
+powerbi/**/.pbi/localSettings.json
+powerbi/**/.pbi/cache.abf

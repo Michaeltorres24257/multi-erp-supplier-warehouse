@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "73ddf21d2d5c22126e05",
+  "position": {
+    "x": 0,
+    "y": 601.09422492401211,
+    "z": 11000,
+    "height": 300,
+    "width": 300,
+    "tabOrder": 13000
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Distinct PO Line Keys"
+                }
+              },
+              "queryRef": "_Measures.Distinct PO Line Keys",
+              "nativeQueryRef": "Distinct PO Line Keys"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

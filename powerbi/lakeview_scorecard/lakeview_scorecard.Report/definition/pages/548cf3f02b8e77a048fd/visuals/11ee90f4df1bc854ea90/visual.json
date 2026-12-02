@@ -1,0 +1,39 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "11ee90f4df1bc854ea90",
+  "position": {
+    "x": 1660,
+    "y": 16,
+    "z": 2030,
+    "height": 80,
+    "width": 228,
+    "tabOrder": 2030
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "As Of Date"
+                }
+              },
+              "queryRef": "_Measures.As Of Date",
+              "nativeQueryRef": "Data as of",
+              "displayName": "Data as of"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

@@ -1,0 +1,139 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "bcaf36470899c005903a",
+  "position": {
+    "x": 149.92828685258962,
+    "y": 0,
+    "z": 15000,
+    "height": 1069.3864541832668,
+    "width": 1168.828685258964,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_supplier"
+                    }
+                  },
+                  "Property": "supplier_display_name"
+                }
+              },
+              "queryRef": "dim_supplier.supplier_display_name",
+              "nativeQueryRef": "supplier_display_name"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Completed Lines Recent"
+                }
+              },
+              "queryRef": "_Measures.Completed Lines Recent",
+              "nativeQueryRef": "Completed Lines Recent"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "OTD % Prior"
+                }
+              },
+              "queryRef": "_Measures.OTD % Prior",
+              "nativeQueryRef": "OTD % Prior"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "OTD % Recent"
+                }
+              },
+              "queryRef": "_Measures.OTD % Recent",
+              "nativeQueryRef": "OTD % Recent"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "OTD Change (pts)"
+                }
+              },
+              "queryRef": "_Measures.OTD Change (pts)",
+              "nativeQueryRef": "OTD Change (pts)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "OTD Decline z"
+                }
+              },
+              "queryRef": "_Measures.OTD Decline z",
+              "nativeQueryRef": "OTD Decline z"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Delivery Trend"
+                }
+              },
+              "queryRef": "_Measures.Delivery Trend",
+              "nativeQueryRef": "Delivery Trend"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "_Measures"
+                  }
+                },
+                "Property": "OTD Change (pts)"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ]
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

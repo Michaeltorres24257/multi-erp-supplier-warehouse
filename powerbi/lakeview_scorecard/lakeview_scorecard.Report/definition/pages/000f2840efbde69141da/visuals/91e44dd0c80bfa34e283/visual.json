@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "91e44dd0c80bfa34e283",
+  "position": {
+    "x": 300.54711246200606,
+    "y": 601.09422492401211,
+    "z": 12000,
+    "height": 300,
+    "width": 300,
+    "tabOrder": 14000
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Reject Rate"
+                }
+              },
+              "queryRef": "_Measures.Reject Rate",
+              "nativeQueryRef": "Reject Rate"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

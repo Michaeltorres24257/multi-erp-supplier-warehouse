@@ -1,0 +1,54 @@
+table dim_plant
+	lineageTag: 50403d56-3959-456d-818b-2b56df70b6b4
+
+	column plant_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: a66c416f-67b5-4255-bd54-c22ace9023b9
+		summarizeBy: none
+		sourceColumn: plant_key
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column plant_code
+		dataType: string
+		lineageTag: 33f6711d-d532-4edd-9d9e-0e42debfd87f
+		summarizeBy: none
+		sourceColumn: plant_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column plant_name
+		dataType: string
+		lineageTag: 7c5e66f9-4914-4d0b-a3cd-617f37efbb30
+		summarizeBy: none
+		sourceColumn: plant_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column source_erp
+		dataType: string
+		lineageTag: d4757436-4d7b-4e42-9e1e-1fe5be9021da
+		summarizeBy: none
+		sourceColumn: source_erp
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_plant = m
+		mode: import
+		source =
+				let
+				    Source = Databricks.Catalogs(DatabricksHost, DatabricksHttpPath, [Catalog=null, Database=null, QueryTags=null, EnableAutomaticProxyDiscovery=null, Implementation="2.0", Protocol=null]),
+				    lakeview_Database = Source{[Name="lakeview",Kind="Database"]}[Data],
+				    gold_Schema = lakeview_Database{[Name="gold",Kind="Schema"]}[Data],
+				    dim_plant_Table = gold_Schema{[Name="dim_plant",Kind="Table"]}[Data]
+				in
+				    dim_plant_Table
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

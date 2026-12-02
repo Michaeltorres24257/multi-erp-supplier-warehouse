@@ -1,0 +1,78 @@
+table dq_rule_summary
+	lineageTag: ae4f6b65-1d6e-41e8-a28c-c03ff3aa7588
+
+	column table_name
+		dataType: string
+		lineageTag: 24126ad3-37b6-454d-b317-924db2b9d535
+		summarizeBy: none
+		sourceColumn: table_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column rule_name
+		dataType: string
+		lineageTag: 254380d5-9df3-45dd-8462-3c73ab811ee4
+		summarizeBy: none
+		sourceColumn: rule_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column severity
+		dataType: string
+		lineageTag: a7db6406-2514-4542-b3ee-0aa82bdbad85
+		summarizeBy: none
+		sourceColumn: severity
+
+		annotation SummarizationSetBy = Automatic
+
+	column failed_rows
+		dataType: int64
+		formatString: 0
+		lineageTag: 8a2223c1-3da2-40f8-8a9d-826d9323ba7e
+		summarizeBy: sum
+		sourceColumn: failed_rows
+
+		annotation SummarizationSetBy = Automatic
+
+	column extract_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 6b88d4ca-6af0-47f2-8ae7-c44aede107b4
+		summarizeBy: none
+		sourceColumn: extract_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column checked_at
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 8e301a0d-aa43-4232-be91-b39b0fd51e29
+		summarizeBy: none
+		sourceColumn: checked_at
+
+		annotation SummarizationSetBy = Automatic
+
+	column Rule = SUBSTITUTE ( dq_rule_summary[rule_name], "_", " " )
+		dataType: string
+		lineageTag: 7f861e73-879b-4f38-bf6c-f1af5a4f86c9
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dq_rule_summary = m
+		mode: import
+		source =
+				let
+				    Source = Databricks.Catalogs(DatabricksHost, DatabricksHttpPath, [Catalog=null, Database=null, QueryTags=null, EnableAutomaticProxyDiscovery=null, Implementation="2.0", Protocol=null]),
+				    lakeview_Database = Source{[Name="lakeview",Kind="Database"]}[Data],
+				    gold_Schema = lakeview_Database{[Name="gold",Kind="Schema"]}[Data],
+				    dq_rule_summary_Table = gold_Schema{[Name="dq_rule_summary",Kind="Table"]}[Data]
+				in
+				    dq_rule_summary_Table
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

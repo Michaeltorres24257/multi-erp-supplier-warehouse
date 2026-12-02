@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "3fafe01b2999534d669b",
+  "position": {
+    "x": 1502.7355623100304,
+    "y": 300.54711246200606,
+    "z": 8000,
+    "height": 299.99999999999994,
+    "width": 300,
+    "tabOrder": 10000
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "OTD Change (pts)"
+                }
+              },
+              "queryRef": "_Measures.OTD Change (pts)",
+              "nativeQueryRef": "OTD Change (pts)"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

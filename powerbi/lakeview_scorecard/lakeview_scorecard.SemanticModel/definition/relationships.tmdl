@@ -1,0 +1,58 @@
+relationship AutoDetected_62ddeaca-7834-41d3-bc33-25738e7bead3
+	fromColumn: fact_inspection.part_key
+	toColumn: dim_part.part_key
+
+relationship AutoDetected_b78f5432-4355-4de7-832c-57b83e1b53af
+	fromColumn: fact_po_line.part_key
+	toColumn: dim_part.part_key
+
+relationship AutoDetected_45f1f235-e0f2-469c-9f0d-51e31c8a6d04
+	fromColumn: fact_receipt.part_key
+	toColumn: dim_part.part_key
+
+relationship AutoDetected_7749f9d8-8201-48bf-bd3d-4ddb1e3630db
+	fromColumn: fact_inspection.plant_key
+	toColumn: dim_plant.plant_key
+
+relationship AutoDetected_5a31bb26-0001-46fa-a04c-206957565029
+	fromColumn: fact_po_line.plant_key
+	toColumn: dim_plant.plant_key
+
+relationship AutoDetected_21cef1cf-2d0d-4729-8497-8e16fc8b7133
+	fromColumn: fact_receipt.plant_key
+	toColumn: dim_plant.plant_key
+
+relationship AutoDetected_c4fa0ebc-cd01-4c7e-a7d2-7905272ce310
+	fromColumn: fact_inspection.supplier_key
+	toColumn: dim_supplier.supplier_key
+
+relationship AutoDetected_9cc5ab1a-3212-4b05-a7b5-732928fe1577
+	fromColumn: fact_po_line.supplier_key
+	toColumn: dim_supplier.supplier_key
+
+relationship AutoDetected_7614c33e-9184-4d90-ab14-d8445544cdec
+	fromColumn: fact_receipt.supplier_key
+	toColumn: dim_supplier.supplier_key
+
+relationship 954a7e04-7123-fa29-8faa-7d3a97dfa7ee
+	fromColumn: fact_po_line.promised_date_key
+	toColumn: dim_date.date_key
+
+relationship 1c86ed6a-6256-6966-9124-4d647aec1759
+	isActive: false
+	fromColumn: fact_po_line.po_date_key
+	toColumn: dim_date.date_key
+
+relationship 16f1508d-79a7-a8db-15bd-15c1987a32dd
+	isActive: false
+	fromColumn: fact_po_line.final_receipt_date_key
+	toColumn: dim_date.date_key
+
+relationship be6b1899-915a-e1ed-4202-af79dfab38dd
+	fromColumn: fact_receipt.receipt_date_key
+	toColumn: dim_date.date_key
+
+relationship e697e60f-7058-5020-e3b5-ab835797e83e
+	fromColumn: fact_inspection.inspection_date_key
+	toColumn: dim_date.date_key
+

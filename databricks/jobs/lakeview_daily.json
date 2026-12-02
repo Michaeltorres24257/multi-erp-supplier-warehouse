@@ -1,0 +1,72 @@
+{
+  "name": "lakeview_daily",
+  "max_concurrent_runs": 1,
+  "parameters": [
+    {
+      "name": "extract_date",
+      "default": "2026-11-20"
+    }
+  ],
+  "email_notifications": {
+    "on_failure": [
+      "${ALERT_EMAIL}"
+    ]
+  },
+  "tasks": [
+    {
+      "task_key": "bronze",
+      "notebook_task": {
+        "notebook_path": "${GIT_FOLDER}/notebooks/02_bronze_ingest",
+        "source": "WORKSPACE",
+        "base_parameters": {
+          "extract_date": "{{job.parameters.extract_date}}"
+        }
+      }
+    },
+    {
+      "task_key": "silver",
+      "depends_on": [
+        {
+          "task_key": "bronze"
+        }
+      ],
+      "notebook_task": {
+        "notebook_path": "${GIT_FOLDER}/notebooks/03_silver_build",
+        "source": "WORKSPACE",
+        "base_parameters": {
+          "extract_date": "{{job.parameters.extract_date}}"
+        }
+      }
+    },
+    {
+      "task_key": "conform",
+      "depends_on": [
+        {
+          "task_key": "silver"
+        }
+      ],
+      "notebook_task": {
+        "notebook_path": "${GIT_FOLDER}/notebooks/04_conform",
+        "source": "WORKSPACE",
+        "base_parameters": {
+          "extract_date": "{{job.parameters.extract_date}}"
+        }
+      }
+    },
+    {
+      "task_key": "gold",
+      "depends_on": [
+        {
+          "task_key": "conform"
+        }
+      ],
+      "notebook_task": {
+        "notebook_path": "${GIT_FOLDER}/notebooks/05_gold_build",
+        "source": "WORKSPACE",
+        "base_parameters": {
+          "extract_date": "{{job.parameters.extract_date}}"
+        }
+      }
+    }
+  ]
+}

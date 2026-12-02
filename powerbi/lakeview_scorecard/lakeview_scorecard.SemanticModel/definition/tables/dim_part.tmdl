@@ -1,0 +1,96 @@
+table dim_part
+	lineageTag: 27c6175d-f380-4785-a43f-1aefbfd98b35
+
+	column part_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 865e7f21-4913-46f2-a704-ea0f673edef7
+		summarizeBy: none
+		sourceColumn: part_key
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column part_id
+		dataType: string
+		lineageTag: 96f526e7-031e-4c9e-9133-c3b0ed273826
+		summarizeBy: none
+		sourceColumn: part_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column description
+		dataType: string
+		lineageTag: 411b3649-edb6-4e73-84b1-c8608e528280
+		summarizeBy: none
+		sourceColumn: description
+
+		annotation SummarizationSetBy = Automatic
+
+	column commodity
+		dataType: string
+		lineageTag: 141601e6-c3d4-4028-a7e8-f4fec4547635
+		summarizeBy: none
+		sourceColumn: commodity
+
+		annotation SummarizationSetBy = Automatic
+
+	column canonical_uom
+		dataType: string
+		lineageTag: 9f51a2bb-9f0d-498f-8949-99a21570a06f
+		summarizeBy: none
+		sourceColumn: canonical_uom
+
+		annotation SummarizationSetBy = Automatic
+
+	column sap_matnr
+		dataType: string
+		lineageTag: ce4c6eea-5900-4189-9214-5917d2606810
+		summarizeBy: none
+		sourceColumn: sap_matnr
+
+		annotation SummarizationSetBy = Automatic
+
+	column oracle_item_number
+		dataType: string
+		lineageTag: 0db09713-8dac-4a86-a1c2-37189490afb8
+		summarizeBy: none
+		sourceColumn: oracle_item_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column in_sap
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 21579961-8a33-45f4-a2be-0a83214ae6d0
+		summarizeBy: none
+		sourceColumn: in_sap
+
+		annotation SummarizationSetBy = Automatic
+
+	column in_oracle
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 046fdf12-c970-429a-ad56-bdd2876d7c07
+		summarizeBy: none
+		sourceColumn: in_oracle
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_part = m
+		mode: import
+		source =
+				let
+				    Source = Databricks.Catalogs(DatabricksHost, DatabricksHttpPath, [Catalog=null, Database=null, QueryTags=null, EnableAutomaticProxyDiscovery=null, Implementation="2.0", Protocol=null]),
+				    lakeview_Database = Source{[Name="lakeview",Kind="Database"]}[Data],
+				    gold_Schema = lakeview_Database{[Name="gold",Kind="Schema"]}[Data],
+				    dim_part_Table = gold_Schema{[Name="dim_part",Kind="Table"]}[Data]
+				in
+				    dim_part_Table
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

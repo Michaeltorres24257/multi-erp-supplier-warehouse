@@ -1,0 +1,314 @@
+{
+	"name": "pl_lakeview_daily",
+	"properties": {
+		"activities": [
+			{
+				"name": "GetHost",
+				"type": "WebActivity",
+				"dependsOn": [],
+				"policy": {
+					"timeout": "0.00:05:00",
+					"retry": 2,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"method": "GET",
+					"url": "https://kv-lakeview-mt.vault.azure.net/secrets/databricks-host?api-version=7.4",
+					"authentication": {
+						"type": "MSI",
+						"resource": "https://vault.azure.net"
+					}
+				}
+			},
+			{
+				"name": "GetToken",
+				"type": "WebActivity",
+				"dependsOn": [
+					{
+						"activity": "GetHost",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"timeout": "0.00:05:00",
+					"retry": 2,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": true,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"method": "GET",
+					"url": "https://kv-lakeview-mt.vault.azure.net/secrets/databricks-token?api-version=7.4",
+					"authentication": {
+						"type": "MSI",
+						"resource": "https://vault.azure.net"
+					}
+				}
+			},
+			{
+				"name": "UpdateRepo",
+				"type": "WebActivity",
+				"dependsOn": [
+					{
+						"activity": "GetToken",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"timeout": "0.00:05:00",
+					"retry": 2,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": true
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"method": "PATCH",
+					"headers": {
+						"Authorization": {
+							"value": "@concat('Bearer ', activity('GetToken').output.value)",
+							"type": "Expression"
+						},
+						"Content-Type": "application/json"
+					},
+					"url": {
+						"value": "@concat(activity('GetHost').output.value, '/api/2.0/repos/', pipeline().parameters.repo_id)",
+						"type": "Expression"
+					},
+					"body": {
+						"value": "@json(concat('{\"branch\": \"', pipeline().parameters.git_branch, '\"}'))",
+						"type": "Expression"
+					}
+				}
+			},
+			{
+				"name": "RunJob",
+				"type": "WebActivity",
+				"dependsOn": [
+					{
+						"activity": "UpdateRepo",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"timeout": "0.00:05:00",
+					"retry": 0,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": true
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"method": "POST",
+					"headers": {
+						"Authorization": {
+							"value": "@concat('Bearer ', activity('GetToken').output.value)",
+							"type": "Expression"
+						},
+						"Content-Type": "application/json"
+					},
+					"url": {
+						"value": "@concat(activity('GetHost').output.value, '/api/2.2/jobs/run-now')",
+						"type": "Expression"
+					},
+					"body": {
+						"value": "@concat('{\"job_id\": ', pipeline().parameters.job_id, ', \"job_parameters\": {\"extract_date\": \"', pipeline().parameters.extract_date, '\"}}')",
+						"type": "Expression"
+					}
+				}
+			},
+			{
+				"name": "WaitForRun",
+				"type": "Until",
+				"dependsOn": [
+					{
+						"activity": "RunJob",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"userProperties": [],
+				"typeProperties": {
+					"expression": {
+						"value": "@contains(createArray('TERMINATED', 'SKIPPED', 'INTERNAL_ERROR'), variables('run_state'))",
+						"type": "Expression"
+					},
+					"activities": [
+						{
+							"name": "Wait30s",
+							"type": "Wait",
+							"dependsOn": [],
+							"userProperties": [],
+							"typeProperties": {
+								"waitTimeInSeconds": 30
+							}
+						},
+						{
+							"name": "GetRun",
+							"type": "WebActivity",
+							"dependsOn": [
+								{
+									"activity": "Wait30s",
+									"dependencyConditions": [
+										"Succeeded"
+									]
+								}
+							],
+							"policy": {
+								"timeout": "0.00:05:00",
+								"retry": 2,
+								"retryIntervalInSeconds": 30,
+								"secureOutput": false,
+								"secureInput": true
+							},
+							"userProperties": [],
+							"typeProperties": {
+								"method": "GET",
+								"headers": {
+									"Authorization": {
+										"value": "@concat('Bearer ', activity('GetToken').output.value)",
+										"type": "Expression"
+									},
+									"Content-Type": "application/json"
+								},
+								"url": {
+									"value": "@concat(activity('GetHost').output.value, '/api/2.2/jobs/runs/get?run_id=', string(activity('RunJob').output.run_id))",
+									"type": "Expression"
+								}
+							}
+						},
+						{
+							"name": "SetRunState",
+							"type": "SetVariable",
+							"dependsOn": [
+								{
+									"activity": "GetRun",
+									"dependencyConditions": [
+										"Succeeded"
+									]
+								}
+							],
+							"policy": {
+								"secureOutput": false,
+								"secureInput": false
+							},
+							"userProperties": [],
+							"typeProperties": {
+								"variableName": "run_state",
+								"value": {
+									"value": "@activity('GetRun').output.state.life_cycle_state",
+									"type": "Expression"
+								}
+							}
+						}
+					],
+					"timeout": "0.01:00:00"
+				}
+			},
+			{
+				"name": "GetFinalRun",
+				"type": "WebActivity",
+				"dependsOn": [
+					{
+						"activity": "WaitForRun",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"timeout": "0.00:05:00",
+					"retry": 2,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": true
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"method": "GET",
+					"headers": {
+						"Authorization": {
+							"value": "@concat('Bearer ', activity('GetToken').output.value)",
+							"type": "Expression"
+						},
+						"Content-Type": "application/json"
+					},
+					"url": {
+						"value": "@concat(activity('GetHost').output.value, '/api/2.2/jobs/runs/get?run_id=', string(activity('RunJob').output.run_id))",
+						"type": "Expression"
+					}
+				}
+			},
+			{
+				"name": "CheckResult",
+				"type": "IfCondition",
+				"dependsOn": [
+					{
+						"activity": "GetFinalRun",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"userProperties": [],
+				"typeProperties": {
+					"expression": {
+						"value": "@equals(coalesce(activity('GetFinalRun').output.state?.result_state, ''), 'SUCCESS')",
+						"type": "Expression"
+					},
+					"ifFalseActivities": [
+						{
+							"name": "FailPipeline",
+							"type": "Fail",
+							"dependsOn": [],
+							"userProperties": [],
+							"typeProperties": {
+								"message": {
+									"value": "@concat('Databricks job run ', string(activity('RunJob').output.run_id), ' ended ', activity('GetFinalRun').output.state.life_cycle_state, '/', coalesce(activity('GetFinalRun').output.state?.result_state, 'NO_RESULT'), ': ', coalesce(activity('GetFinalRun').output.state?.state_message, ''), ' | ', activity('GetFinalRun').output.run_page_url)",
+									"type": "Expression"
+								},
+								"errorCode": "DatabricksJobFailed"
+							}
+						}
+					]
+				}
+			}
+		],
+		"parameters": {
+			"extract_date": {
+				"type": "string",
+				"defaultValue": "2026-11-20"
+			},
+			"job_id": {
+				"type": "string",
+				"defaultValue": "401931628821114"
+			},
+			"repo_id": {
+				"type": "string",
+				"defaultValue": "3493453853382414"
+			},
+			"git_branch": {
+				"type": "string",
+				"defaultValue": "main"
+			}
+		},
+		"variables": {
+			"run_state": {
+				"type": "String",
+				"defaultValue": "PENDING"
+			}
+		},
+		"annotations": []
+	}
+}

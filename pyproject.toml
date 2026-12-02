@@ -1,0 +1,13 @@
+[project]
+name = "multi-erp-dw"
+version = "0.1.0"
+description = "Multi-ERP supplier performance data warehouse (portfolio project)"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+strict_markers = true
+markers = [
+    "slow: builds the silver tables or the local lakehouse",
+]

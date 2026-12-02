@@ -1,0 +1,150 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "310d685c10249abb5869",
+  "position": {
+    "x": 901.09960159362549,
+    "y": 601.24302788844614,
+    "z": 14000,
+    "height": 468.1434262948207,
+    "width": 1018.9003984063744,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "PO Lines"
+                }
+              },
+              "queryRef": "_Measures.PO Lines",
+              "nativeQueryRef": "PO Lines"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Completed Lines"
+                }
+              },
+              "queryRef": "_Measures.Completed Lines",
+              "nativeQueryRef": "Completed Lines"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "On-Time Lines"
+                }
+              },
+              "queryRef": "_Measures.On-Time Lines",
+              "nativeQueryRef": "On-Time Lines"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "OTD %"
+                }
+              },
+              "queryRef": "_Measures.OTD %",
+              "nativeQueryRef": "OTD %"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "OTD % Prior"
+                }
+              },
+              "queryRef": "_Measures.OTD % Prior",
+              "nativeQueryRef": "OTD % Prior"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "OTD % Recent"
+                }
+              },
+              "queryRef": "_Measures.OTD % Recent",
+              "nativeQueryRef": "OTD % Recent"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "OTD Change (pts)"
+                }
+              },
+              "queryRef": "_Measures.OTD Change (pts)",
+              "nativeQueryRef": "OTD Change (pts)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Completed Lines Recent"
+                }
+              },
+              "queryRef": "_Measures.Completed Lines Recent",
+              "nativeQueryRef": "Completed Lines Recent"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Completed Lines Prior"
+                }
+              },
+              "queryRef": "_Measures.Completed Lines Prior",
+              "nativeQueryRef": "Completed Lines Prior"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}
