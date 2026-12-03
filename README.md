@@ -26,7 +26,7 @@ structures, and quality results live in a hand-maintained spreadsheet. Nobody ca
 |---|---|
 | On-time delivery | **66.4%** of PO lines with a known outcome (69.8% if open past-due lines are ignored; [ADR-033](docs/decisions.md)) |
 | Who is getting worse? | Exactly the three suppliers the generator planted as degrading, flagged by a 3-sigma test on the change in on-time rate |
-| Past due | 175 PO lines, $2.5M line value, listed by supplier in a printable report |
+| Past due | 175 PO lines, $2.5M line value, listed by supplier in a printable report ([sample PDF](docs/reports/past_due_by_supplier.pdf)) |
 | Data quality | 137 rows quarantined and 30 flagged by data quality rules; every bronze load reconciled three ways (sender's count, file, table) |
 | Cross-ERP matching | 60 suppliers and 400 parts conformed, 0 false merges |
 
